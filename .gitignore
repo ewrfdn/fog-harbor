@@ -1,4 +1,4 @@
-# Source-only repository. Keep directories traversable for the rules below.
+# Keep directories traversable for the source and documentation rules below.
 *
 !*/
 !.gitignore
@@ -7,6 +7,13 @@
 !/README.md
 !/LICENSE*
 !/*.cmd
+
+# Only the gameplay screenshots used in the README.
+!/docs/screenshots/title.jpg
+!/docs/screenshots/map.jpg
+!/docs/screenshots/night-market.jpg
+!/docs/screenshots/rooftop.jpg
+!/docs/screenshots/extraction.jpg
 
 # Godot source, resource IDs and shared game data
 !*.gd

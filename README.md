@@ -1,6 +1,22 @@
 # 雾港撤离
 
-本仓库只收录源码、工程配置和必要的文本数据。克隆后可以检查网页端类型、测试游戏逻辑。完整运行游戏还需要另行恢复素材。
+**[在线试玩](https://hako.japaneast.cloudapp.azure.com/fog-harbor/)** · [WebGL 2 兼容模式](https://hako.japaneast.cloudapp.azure.com/fog-harbor/?renderer=gl) · 支持键鼠和触屏
+
+你有 **18 分钟**穿过六个街区，集齐发电机零件，赶到六码头。启动升降机，登上楼顶，再守住停机坪 **6 分钟**，等最后一班直升机来接你。
+
+[![雾港撤离主菜单，点击进入网页版](docs/screenshots/title.jpg)](https://hako.japaneast.cloudapp.azure.com/fog-harbor/)
+
+## 游戏截图
+
+| 战术地图 · 规划路线 | 河岸夜市 · 迎战断链者 |
+| :---: | :---: |
+| [![战术地图标出六个街区的零件和前往六码头的路线](docs/screenshots/map.jpg)](docs/screenshots/map.jpg) | [![在河岸夜市用转管机枪迎战断链者和尸群](docs/screenshots/night-market.jpg)](docs/screenshots/night-market.jpg) |
+| **楼顶防守 · 最后一波** | **直升机撤离 · 飞离雾港** |
+| [![在楼顶停机坪抵挡第六波感染者](docs/screenshots/rooftop.jpg)](docs/screenshots/rooftop.jpg) | [![救援直升机飞离六码头，身后爆炸照亮港湾](docs/screenshots/extraction.jpg)](docs/screenshots/extraction.jpg) |
+
+## 源码目录
+
+仓库包含源码、工程配置、必要的文本数据和上面的截图。克隆后可以检查网页端类型、测试游戏逻辑。完整运行游戏还需要另行恢复素材。
 
 | 目录 | 内容 |
 | --- | --- |
