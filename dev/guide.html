@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a1419">
+<title>雾港撤离 · 城区导览</title>
+<link rel="icon" href="../godot/icon.svg">
+<style>
+@font-face{font-family:Sign;src:url("../godot/assets/fonts/BarlowCondensed-Bold.ttf")}
+@font-face{font-family:Han;src:url("../godot/assets/fonts/HarbourSC.otf")}
+:root{color-scheme:dark;--paper:#f2f0e6;--dim:#a4b6bb;--aux:#76939d;--gold:#ffbe5a;--sea:#7fe4cb;--line:#28414b;--blue:#091319}
+*{box-sizing:border-box}
+body{margin:0;background:#071116;color:var(--paper);font:15px/1.54 "Microsoft YaHei",sans-serif;min-height:100vh}
+button,a,input{font:inherit;touch-action:manipulation}
+a{color:inherit;text-decoration:none}
+button{padding:0;border:0;background:none;color:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #fff;outline-offset:3px}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3,button,a,.label{font-family:Han,"Microsoft YaHei",sans-serif;font-weight:400}
+.caps{font:19px/1 Sign,Arial,sans-serif;letter-spacing:.145em}
+header{border-bottom:1px solid var(--line);background:#09151b}
+.mast,main{margin:auto;width:min(1660px,94.4vw)}
+.mast{height:82px;display:flex;align-items:center;justify-content:space-between;gap:1em}
+.brand,nav,.ticket,.blocktitle,.tools,.stepper,.switch,.tabs,footer,.pair{display:flex;align-items:center}
+.brand{gap:14px}
+.brand img{width:48px}
+h1{font-size:26px;letter-spacing:.07em;line-height:1.2}
+.brand .caps{font-size:14px;color:var(--dim);margin-top:6px;letter-spacing:.245em}
+.blocktitle .caps,.tools{color:var(--dim)}
+nav{gap:12px}
+.ticket{padding:0 22px;height:46px;gap:12px;border:1px solid #35535e;font-size:16px}
+.ticket:last-child{background:var(--gold);color:#121c20;border-color:var(--gold)}
+.ticket:hover,.next:hover{filter:brightness(1.12);box-shadow:0 0 0 1px currentColor}
+.ticket svg{width:18px;height:18px}
+main{padding:21px 0 25px;display:grid;grid-template-columns:minmax(0,1.64fr) minmax(340px,1fr);column-gap:clamp(20px,2.35vw,44px);row-gap:20px}
+.atlas{align-self:start}
+.blocktitle{justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:15px;min-height:34px}
+h2{font-size:clamp(20px,1.56vw,28px);letter-spacing:.046em}
+.tools{gap:20px;font-size:14px}
+.switch{gap:7px;cursor:pointer;white-space:nowrap}
+input{width:17px;height:17px;accent-color:var(--gold);margin:0}
+.map{position:relative;width:100%;aspect-ratio:399/303;isolation:isolate;border:1px solid #3e5a64;overflow:hidden;background:#11222a}
+.map>img{width:100%;height:100%;object-fit:cover;filter:saturate(.72) brightness(.80);position:absolute;inset:0}
+.map:after{position:absolute;inset:0;content:"";box-shadow:inset 0 0 45px #050d1599;pointer-events:none}
+#sector{position:absolute;inset:auto;pointer-events:none;border:1px solid #ffca75aa;background:#ffb23a0c;box-shadow:0 0 0 1900px #02091152}
+.pin{position:absolute;display:flex;flex-direction:column;align-items:center;gap:5px;transform:translate(-50%,-19px);isolation:isolate;z-index:1;white-space:nowrap;filter:drop-shadow(0 2px 4px #0009);min-width:34px}
+.pin b{display:grid;place-items:center;background:#0b171e;color:var(--paper);width:38px;height:38px;border:2px solid #dfedf0e0;border-radius:50%;font:22px/1 Sign,sans-serif;box-shadow:0 0 0 3px #06101590}
+.pin span{font-size:clamp(12px,1vw,16px);background:#061016ed;border-radius:2px;padding:3px 9px 4px;line-height:1.3}
+.pin[aria-pressed=true],.pin:hover{z-index:4}
+.pin[aria-pressed=true] b,.pin:hover b{background:var(--gold);border-color:var(--gold);color:#070e10;box-shadow:0 0 0 4px #192325,0 0 0 6px #ffbe5ab8}
+.pin[aria-pressed=true] span,.pin:hover span{color:var(--gold)}
+.pin[data-id="7"]{flex-direction:row;transform:translate(-25%,-73%);color:var(--sea)}
+.pin[data-id="7"] b{color:var(--sea);border-color:var(--sea)}
+.pin[data-id="7"][aria-pressed=true] b{background:var(--sea);color:#07151c;box-shadow:0 0 0 4px #152323,0 0 0 6px #7fe4cb90}
+.pin[data-id="7"] span{color:var(--sea)}
+.mark{position:absolute;z-index:5;transform:translate(-50%,-50%);height:17px;width:17px;border-radius:50%;background:var(--gold);border:3px solid #161719;box-shadow:0 0 0 1px #ffca64;pointer-events:none}
+@supports(mask-image:linear-gradient(black,black)){.mark{height:18px;width:18px;background:#ffc056;box-shadow:0 0 0 1.5px #ffb856,0 0 8px #12181bd9}.mark:before{content:"";display:block;width:6px;height:6px;border-radius:50%;background:#101823;margin:3px}}
+.mark.cross{background:var(--sea);box-shadow:0 0 0 1px var(--sea)}
+.mark.cross:before{width:100%;height:100%;margin:0;clip-path:polygon(35% 12%,65% 12%,65% 35%,88% 35%,88% 65%,65% 65%,65% 88%,35% 88%,35% 65%,12% 65%,12% 35%,35% 35%)}
+.mark.ammo{background:#faa27a;box-shadow:0 0 0 1px #ed9775}
+.mark.ammo:before{width:2px;height:8px;border-radius:0;margin:2px auto;box-shadow:4px 0 #101823,-4px 0 #101823}
+.map.clues .pin[data-id="0"]{opacity:.75;transform:translate(-50%,-117%)}
+.map.clues .pin:not([data-id="7"]) span{display:none}
+.map.clues .pin[data-id="7"] b{border-radius:4px}
+.map.clues .pin:not([data-id="7"]):not([data-id="0"]){transform:translate(-50%,-50%)}
+.map.clues .pin b{height:27px;width:27px;font-size:16px}
+.map.clues .pin:not([aria-pressed=true]) b{background:#0c1a21d1;color:#f4ece0ad;border-color:#c8e1e588}
+@media(max-width:525px){.map.clues .pin b{width:21px;height:21px;font-size:12px;border-width:1px}.map.clues .mark{scale:.59;transform-origin:0 0}.map.clues .pin[data-id="0"]{opacity:.6}}
+.compass{position:absolute;right:1.5%;top:1.85%;padding:6px 8px;background:#08161ccc;font:19px/1 Sign,sans-serif;color:#daefee;z-index:3}
+.tabs{padding:12px 0;border-bottom:1px solid var(--line);gap:5px;flex-wrap:wrap}
+.tabs button{font-size:14px;color:var(--dim);padding:6px 9px}
+.tabs button[aria-pressed=true]{color:#ffca7b;background:#33291d}
+.tabs button:hover{color:var(--paper);background:#23323a}
+.side{min-width:0}
+.side .blocktitle{margin-bottom:15px}
+.stepper{gap:5px}
+.stepper button,.next{min-width:39px;min-height:35px;display:flex;align-items:center;justify-content:center;background:#102029;border:1px solid var(--line);color:var(--paper)}
+.stepper button:hover{background:#26424a}
+.stage{display:block;position:relative;overflow:hidden;aspect-ratio:16/9;width:100%;text-align:left;background:#14242c}
+.stage img{width:100%;height:100%;display:block;object-fit:cover;transition:transform .35s}
+.stage:hover img{transform:scale(1.027)}
+.stage .expand{position:absolute;bottom:12px;right:12px;background:#081419cc;padding:6px 12px;font-size:13px}
+#bar{display:flex;gap:7px;margin-top:8px}
+#bar button{flex:1;overflow:hidden;min-width:0;background:#101e25;border-bottom:2px solid transparent}
+#bar img{width:100%;aspect-ratio:16/9;display:block;object-fit:cover;filter:brightness(.65)}
+#bar button:hover img,#bar button[aria-pressed=true] img{filter:none}
+#bar button[aria-pressed=true]{border-bottom-color:var(--gold)}
+#bar button span{display:block;font-size:13px;white-space:nowrap;margin:5px 0 6px;color:var(--dim)}
+#bar button[aria-pressed=true] span{color:var(--gold)}
+.preface{color:var(--gold);margin:25px 0 8px;font-size:16px}
+h3{font-size:clamp(26px,2.12vw,38px);line-height:1.25}
+#narrative{color:#bfcccd;line-height:1.84;font-size:clamp(15px,1.15vw,18px);margin:12px 0 20px}
+.pair{justify-content:space-between;border-top:1px solid var(--line);padding:13px 0 0;gap:12px}
+#foot{color:var(--dim);font-size:14px}
+.next{padding:8px 16px;color:var(--sea);font-size:14px;flex-shrink:0}
+footer{grid-column:1/-1;border-top:1px solid var(--line);padding-top:14px;justify-content:space-between;font-size:14px;color:#90a8af;gap:16px}
+footer a{color:var(--sea)}
+dialog{padding:0;background:#050b0f;border:1px solid #36515b;max-width:96vw;max-height:96dvh;color:#eee}
+dialog::backdrop{background:#02070bee}
+dialog img,video{max-width:94vw;max-height:84dvh;display:block;object-fit:contain}
+dialog video{width:min(1440px,94vw)}
+dialog .blocktitle{margin:0;padding:8px 10px 8px 16px}
+dialog .stepper button:last-child{color:var(--gold)}
+[hidden]{display:none!important}
+@media(max-width:1020px){main{grid-template-columns:minmax(0,1.38fr) minmax(300px,1fr);gap:20px}.mast{height:74px}.brand img{width:40px}.ticket{height:42px}.tools{gap:11px}.tabs button{font-size:13px}.pin b{font-size:18px;height:30px;width:30px}.pin{transform:translate(-50%,-15px)}.mark{scale:.85;transform-origin:0 0}.pin span{font-size:12px;padding:3px 5px}.pin[data-id="7"]{transform:translate(-27%,-78%)}}
+@media(max-width:790px){main{display:block;padding-top:15px}.mast,main{width:94vw}.mast{gap:7px}.brand img{display:none}.brand{gap:0}.brand h1{font-size:20px}.brand .caps{font-size:11px}.ticket{height:36px;font-size:13px;padding:0 12px;gap:6px}.ticket svg{width:13px}nav{gap:8px}.tabs{flex-wrap:nowrap;overflow:auto;gap:1px}.tabs button{white-space:nowrap;min-height:38px}.side{margin:14px 0 24px}.side .blocktitle{margin-bottom:10px}.side h3{font-size:23px}.preface{margin-top:18px}#bar button span{font-size:12px}footer{flex-wrap:wrap;font-size:12px}.blocktitle{margin-bottom:10px}.tools{gap:12px}.tools label{font-size:13px}.compass{font-size:16px}}
+@media(max-width:525px){.pin span{font-size:10px}.pin b{font-size:15px;height:25px;width:25px}.pin{transform:translate(-50%,-13px);gap:3px}.ticket{padding:0 9px}.ticket svg{display:none}.compass{font-size:12px}.mark{scale:.72}.pin[data-id="7"] span{display:none}.pin[data-id="7"]{transform:translate(-50%,-88%)}.atlas h2{font-size:17px}.switch{gap:4px}.tools input{width:15px;height:15px}.map.clues .pin span{opacity:.52}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+<div class="mast">
+<div class="brand"><img src="../godot/icon.svg" alt=""><div><h1>雾港撤离</h1><div class="caps">FOG HARBOR</div></div></div>
+<nav aria-label="试玩入口">
+<button class="ticket" id="reel"><svg viewBox="0 0 20 20" aria-hidden="true"><path fill="currentColor" d="M4 2L18 10L4 18Z"/></svg>一分钟实机</button>
+<a class="ticket" href="../雾港撤离-离线版.html">网页版试玩 <svg viewBox="0 0 20 20" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 16L16 4M5 4H16V15"/></svg></a>
+</nav>
+</div>
+</header>
+<main>
+<section class="atlas">
+<div class="blocktitle"><h2>城区导览</h2><div class="tools">
+<label class="switch"><input type="checkbox" id="gears">齿轮候选点</label>
+<label class="switch"><input type="checkbox" id="supplies">补给位置</label>
+</div></div>
+<div class="map" id="map"><img src="archive/城区俯瞰.jpg" alt="雾港 24 个街块及六个地标，从上方向下看，图的上方为北"><div id="sector" hidden></div><div class="compass">N ↑</div><div id="points"></div></div>
+<div class="tabs" id="districts" role="group" aria-label="选定区域"></div>
+</section>
+<section class="side" aria-live="polite">
+<div class="blocktitle"><span class="caps" id="serial">00 / 07</span>
+<div class="stepper"><button aria-label="上一处" id="previous">←</button><button aria-label="下一处" id="following">→</button></div></div>
+<button class="stage" id="stage"><img id="photo" alt=""><span class="expand">放大查看 ↗</span></button>
+<div id="bar" role="group" aria-label="现场照片"></div>
+<div class="preface caps" id="zone"></div>
+<h3 id="heading"></h3>
+<p id="narrative"></p>
+<div class="pair"><span id="foot"></span><button class="next" id="next">下一处 →</button></div>
+</section>
+<footer><span id="legend">图片取自游戏场景。按 0–7 选区域，方向键切换照片。</span><a href="./行动回放.html">剧情与枪效 ↗</a><a href="./角色与装备-旋转展示.mp4">人物与装备 ↗</a><a href="./雾港撤离-自动试玩全程.mp4">整局通关录像 ↗</a></footer>
+</main>
+<dialog id="viewer"><div class="blocktitle"><span class="label" id="caption"></span>
+<div class="stepper"><button aria-label="上一张" id="prevShot">←</button><button aria-label="下一张" id="nextShot">→</button><button id="close" aria-label="关闭">✕</button></div></div><img alt="" id="big" hidden>
+<video id="movie" playsinline controls preload="none" src="雾港撤离-一分钟试玩.mp4" hidden></video></dialog>
+<script>
+const model=__LAYOUT__
+const stops=[
+ ['出发点','卷帘门避难所','NIGHT SHELTER','卷帘门升起后，从店门口出发。右侧黄箱藏有霰弹枪，左侧两只红桶可以连爆。第三枚齿轮由断链者看守，先躲开重砸和飞石，击杀后回到原地拾取。','搜寻 18 分钟 · 防守 6 分钟',[40.218,-7.92],['00a 避难所','00b 柏油近景','00c 路面塌陷','08c 道路断口']],
+ ['急诊','圣湾急诊中心','MERCY EMERGENCY','急救车和临时分诊帐篷围着亮绿灯牌。穿过病床之间的空隙可以从侧门离开。出门前看看小地图，担架与隔离带会限制走位。','西北区 · 绿色急诊灯',[-160,-42],['01d 急诊大楼','01b 病房大厅','01c 分诊帐篷','01a 撤离车队']],
+ ['市政厅','钟楼市政厅','CIVIC HALL','钟面正下方是主入口，经过石柱就能看见大厅的星形地砖。柜台分隔了两侧走道，可以绕过扑来的感染者。街区北边还有喷泉和旧墓园。','北区 · 钟楼和石柱',[-32,-42],['02d 柱廊广场','02b 办事大厅','02c 北侧喷泉','02a 坠落招牌']],
+ ['车站','东线车站','EAST TERMINAL','看见蓝色拱顶就到了。候车厅的长椅中间留有通道，东西两边各有一条铁轨。车站南侧停着两辆出租车，别在车身与围栏间久留。','东北区 · 蓝色拱顶',[160,-114],['03d 车站广场','03b 候车厅','03c 停驶列车','09a 施工场地']],
+ ['夜市','河岸夜市','NIGHT MARKET','沿红灯笼找到夜市，水果摊后面就是室内市场。进门后沿中央过道穿过去，比在狭窄的摊位之间转身更容易保持距离。','西南区 · 灯笼与雨棚',[-160,102],['04d 夜市全景','04b 室内市场','04c 水果摊位','04a 市集入口']],
+ ['影院','长夜影院','ORPHEUM CINEMA','从粉色招牌下面的红毯进场。两侧座椅挡住直线通路，沿中间的走道进入，再从另一个出口绕回街道。附近的警车场和加油站也有补给。','南区 · 粉色霓虹',[-32,30],['05d 影院外墙','05b 放映厅','05c 警局车场','09b 加油站']],
+ ['六码头','六码头货站','PIER 06','吊臂下的仓库是这个区的地标。注意区别货站与海边的撤离闸机。齿轮也可能出现在球场和工业街区，搜齐后跟着绿色路线向南。','东南区 · 仓库与吊臂',[160,102],['06d 货运仓库','06b 货站内部','06c 社区球场','06a 港口油库']],
+ ['撤离点','防波堤停机坪','KITE 71','进闸后补满生命与体力。防守期间每分钟一波，四座栈桥都会涌来感染者。第五波开始，最后一名断链者加入。守满六分钟，救援机降落在中央圆环。','收齐 6 枚 · 前往南侧闸机',[128,144],['07a 撤离闸机','07b 防波堤','07c 直升机降落','07d 栈桥全景']]
+]
+const $=id=>document.getElementById(id)
+const viewer=$('viewer'),video=$('movie')
+let place=0,choice=0
+const shot=()=>stops[place][6][choice].split(' ')
+const src=key=>'archive/'+key+'.jpg'
+const pos=(x,z)=>'left:'+((x+199.5)*100/399)+'%;top:'+((z+151.5)*100/303)+'%'
+const digits=i=>('0'+i).slice(-2)
+const buttons=[],tabs=[]
+stops.forEach(([short,title,zone,copy,foot,[x,z]],id)=>{
+ const b=document.createElement('button')
+ b.className='pin';b.dataset.id=id;b.style.cssText=pos(x,z)
+ b.setAttribute('aria-label',title)
+ b.innerHTML='<b>'+digits(id)+'</b><span>'+short+'</span>'
+ b.onclick=()=>choose(id)
+ $('map').append(b);buttons.push(b)
+ const a=document.createElement('button')
+ a.textContent=short;a.onclick=b.onclick
+ $('districts').append(a);tabs.push(a)
+})
+function choose(id){
+ place=(id+stops.length)%stops.length
+ const [short,title,zone,copy,foot,loc,photos]=stops[place]
+ $('serial').textContent='SITE '+digits(place)+' / 07'
+ $('zone').textContent=zone;$('heading').textContent=title
+ $('narrative').textContent=copy;$('foot').textContent=foot
+ $('next').textContent=place===7?'回到路口 ↺':'下一处 →'
+ const s=$('sector')
+ s.hidden=place===0||place===7
+ if(!s.hidden)s.style.cssText=pos(-192+128*((place-1)%3),-144+144*Math.floor((place-1)/3))+';width:'+128/399*100+'%;height:'+144/303*100+'%'
+ buttons.forEach((b,i)=>{for(const el of [b,tabs[i]])el.setAttribute('aria-pressed',String(i===place))})
+ const scroller=$('districts')
+ if(scroller.scrollWidth>scroller.clientWidth)scroller.scrollLeft=tabs[place].offsetLeft-scroller.clientWidth*.48
+ $('bar').replaceChildren()
+ photos.forEach((row,i)=>{
+  const [key,tag]=row.split(' ')
+  const el=document.createElement('button')
+  el.innerHTML='<img alt="" src="'+src(key)+'"><span>'+tag+'</span>'
+  el.onclick=()=>picture(i)
+  $('bar').append(el)
+ })
+ picture(0)
+ clues()
+}
+function clues(){
+ const gear=$('gears').checked,sup=$('supplies').checked
+ $('points').replaceChildren()
+ $('map').classList.toggle('clues',gear||sup)
+ const isDistrict=place>=1&&place<=6
+ // Move the index pins clear of the item coordinates when clues are shown.
+ buttons.forEach((el,i)=>{
+   const loc=(gear||sup)&&i>0&&i<7?[((i-1)%3-1)*128,Math.floor((i-1)/3)*144-72]:stops[i][5]
+   el.style.cssText=pos(...loc)
+ })
+ const note=[]
+ function add(x,z,kind){
+  const mark=document.createElement('i')
+  mark.className='mark '+kind;mark.style.cssText=pos(x,z)
+  $('points').appendChild(mark)
+ }
+ if(gear){
+  for(const [id,x,z] of model.gears)if(!isDistrict||place-1===id)add(x,z,'')
+  note.push('黄色圆点为齿轮候选位，'+(isDistrict?'当前区五选一':'每区五选一'))
+ }
+ if(sup){
+  for(const [id,x,z] of model.supplies){
+   const district=(x< -64?0:x<64?1:2)+(z>0?3:0)
+   if(z<175&&(!isDistrict||district===place-1))add(x,z,id===0?'cross':'ammo')
+  }
+  note.push((isDistrict?'本区':'城区')+'绿色十字为急救包，橙色条为武器')
+ }
+ $('legend').textContent=note.join('。')||(innerWidth>790?'图片取自游戏场景。按 0–7 选区域，方向键切换照片。':'点选地图上的数字或下方地名，再点照片查看大图。')
+}
+function picture(n){
+ choice=(n+4)%4
+ const [key,tag]=shot()
+ $('photo').src=src(key);$('photo').alt=tag
+ Array.from($('bar').children).forEach((e,i)=>e.setAttribute('aria-pressed',String(i===choice)))
+ if(viewer.open&&video.hidden)enlarge(false)
+}
+function enlarge(play){
+ $('big').hidden=play;video.hidden=!play
+ $('prevShot').hidden=play;$('nextShot').hidden=play
+ if(!play){
+   $('big').src=src(shot()[0]);$('big').alt=shot()[1]
+   $('caption').textContent=stops[place][1]+'  /  '+shot()[1]
+ }else $('caption').textContent='雾港撤离   /   一分钟实机'
+ if(!viewer.open)viewer.showModal()
+ if(play)video.play().catch(()=>{})
+}
+$('stage').onclick=()=>enlarge(false)
+$('prevShot').onclick=()=>picture(choice-1);$('nextShot').onclick=()=>picture(choice+1)
+$('close').onclick=()=>viewer.close()
+viewer.onclose=()=>{video.pause();video.hidden=true}
+viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.close()})
+$('reel').onclick=()=>enlarge(true)
+$('next').onclick=$('following').onclick=()=>choose(place+1)
+$('previous').onclick=()=>choose(place-1)
+$('gears').onchange=$('supplies').onchange=clues
+document.addEventListener('keydown',e=>{
+ if(e.ctrlKey||e.metaKey||e.altKey||!video.hidden)return
+ if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();picture(choice+(e.key==='ArrowRight'?1:-1))}
+ if(!viewer.open&&/^[0-7]$/.test(e.key))choose(Number(e.key))
+})
+choose(0)
+</script></body></html>

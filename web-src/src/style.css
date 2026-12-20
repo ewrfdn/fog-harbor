@@ -1,0 +1,41 @@
+@font-face{font-family:Harbour;font-weight:100 1000;src:url(assets/harbour.otf) format('opentype');font-display:swap}
+@font-face{font-family:Barlow;font-weight:100 1000;src:url(assets/barlow.ttf) format('truetype');font-display:swap}
+:root{color-scheme:dark;font-family:Harbour,"Microsoft YaHei","Noto Sans CJK SC",sans-serif;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;-webkit-tap-highlight-color:transparent;background:#071117;color:#f4f1e2}
+html,body,canvas,#boot{width:100%;height:100%;margin:0;overflow:hidden;overscroll-behavior:none;touch-action:none}
+body,canvas,#boot{position:fixed;inset:0}
+canvas{display:block}
+#scene{z-index:0}
+#hud{z-index:1}
+#hud[inert]{visibility:hidden}
+.subtitle{position:fixed;left:50%;transform:translateX(-50%);width:max-content;box-sizing:border-box;pointer-events:none;padding:.34em .82em .39em;border-radius:3px;background:#040c12db;color:#f6f6ed;text-shadow:0 1px 3px #000;font-weight:700;line-height:1.35;text-align:center;text-wrap:balance;line-break:strict}
+.subtitle strong{display:inline-block;color:#ffc369;padding-right:.58em;border-right:1px solid #bdd2db66;margin-right:.58em;line-height:1}
+.subtitle[data-speaker="主角"] strong{color:#7ce9ce}
+.subtitle[data-speaker="飞行员"] strong{color:#8cd4ff}
+#radio{z-index:2}
+#cinema-subtitle{position:absolute;font-size:clamp(15px,min(4.5vw,3.15vh),34px);max-width:min(90vw,100vw - 32px - env(safe-area-inset-left,0px) - env(safe-area-inset-right,0px));bottom:max(9vh,68px + env(safe-area-inset-bottom,0px))}
+#boot{z-index:4;display:flex;align-items:center;background:linear-gradient(90deg,#071117ef 0,#071117cc 28%,#0711172e 100%),url(assets/arrival.webp) center/cover,#0c1922}
+#boot[hidden]{display:none}
+.panel{width:min(76vw,430px);margin-left:max(8vw,env(safe-area-inset-left));text-shadow:0 3px 18px #000b}
+.call{font-size:clamp(12px,2.6vh,20px);color:#ffbd56;display:flex;align-items:center;gap:14px}
+i{width:42px;height:15px;display:block;background:repeating-linear-gradient(90deg,#ffbd56 0 5px,transparent 5px 10px);transform:skew(-23deg)}
+h1{font-size:clamp(44px,min(10vw,17vh),100px);line-height:1.2;margin:.27em 0 .09em;font-weight:700}
+.sub{display:flex;gap:1em;align-items:center;font:700 clamp(18px,4.1vh,30px) Barlow,sans-serif;letter-spacing:.26em;color:#b6c3c6}
+.sub span{height:1px;background:#425762;flex:1}
+.meter{height:4px;background:#ffffff2e;margin:8vh 0 13px}
+#fill{height:4px;width:0;background:#ffb554;transition:width .35s}
+.status{display:flex;justify-content:space-between;gap:18px;font-size:clamp(14px,2.2vh,18px)}
+b{font-family:Barlow;color:#ffc461}
+#hint{font-size:clamp(12px,2vh,15px);color:#b4c4c8;line-height:1.6}
+button{font:inherit;color:#101b20;background:#ffbd56;padding:13px 42px;border:none;cursor:pointer;margin:22px 0 6px}
+@media(max-aspect-ratio:1/1){#boot{background-position:63% center}.panel{width:82vw}h1{font-size:17vw}}
+#cinema{position:fixed;inset:0;overflow:hidden;z-index:2;background:transparent;outline:none;touch-action:none;cursor:default}
+#cinema [hidden],#cinema[hidden]{display:none}
+#cinema button{position:absolute;display:flex;align-items:center;justify-content:center;gap:.64em;font:700 clamp(14px,1.92vh,18px) Harbour,sans-serif;margin:0;min-height:44px;min-width:44px;padding:0 1em;outline-offset:3px;color:#e4e7e1;background:#0811179e;text-shadow:0 1px 2px #000;transition:color .13s,background .13s}
+#cinema button:focus-visible,#cinema button:hover{color:#ffca7a;background:#071117e0}
+#cinema-audio,#cinema-skip{bottom:max(3.4vh,12px + env(safe-area-inset-bottom,0px))}
+#cinema-skip{right:max(2.5vw,12px + env(safe-area-inset-right,0px))}
+#cinema-skip span{color:#c7d5d8;border:1px solid #cae3e866;font-size:.79em;line-height:1.42;padding:0 .45em;border-radius:2px}
+#cinema #cinema-audio{left:max(2.5vw,12px + env(safe-area-inset-left,0px));padding:0 .82em}
+#cinema-audio[data-muted=true] #cinema-waves,#cinema-audio[data-muted=false] #cinema-mute{display:none}
+#cinema #cinema-play{top:50%;left:50%;transform:translate(-50%,-50%);background:#ffc161;color:#071117;padding:0 1.65em;text-shadow:none}
+@media(pointer:coarse),(max-width:640px){#cinema-skip span{display:none}}

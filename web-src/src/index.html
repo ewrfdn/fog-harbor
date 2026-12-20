@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#071117">
+<title>雾港撤离 · 生化废墟</title>
+<meta name="description" content="核打击前集齐六件发电机零件，赶到六码头闸机。乘升降机抵达楼顶，守住停机坪六分钟，等最后一班直升机。支持键鼠与触控。">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="雾港撤离">
+<link rel="manifest" href="game.webmanifest">
+<link rel="apple-touch-icon" href="assets/icon-180.png">
+<link rel="icon" href="assets/icon.svg">
+<link rel="preload" href="assets/harbour.otf" as="font" type="font/otf" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script defer src="main.js"></script>
+</head>
+<body>
+<canvas id="scene" aria-hidden="true"></canvas>
+<canvas id="hud" aria-label="雾港撤离。键鼠或触控操作，可在菜单中查看操作说明。"></canvas>
+<div id="radio" class="subtitle" aria-live="polite" aria-atomic="true" hidden><strong></strong><span></span></div>
+<section id="cinema" role="dialog" aria-modal="true" aria-label="雾港撤离过场" tabindex="-1" hidden>
+  <div id="cinema-subtitle" class="subtitle" aria-live="polite" aria-atomic="true" hidden><strong></strong><span></span></div>
+  <button type="button" id="cinema-play" hidden>继续</button>
+  <button type="button" id="cinema-audio" aria-label="静音" aria-keyshortcuts="V">
+    <svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round">
+      <path d="M3 9h4l5-4v14l-5-4H3z"/>
+      <path id="cinema-waves" d="M15.5 8.7a5 5 0 010 6.6M18 5.9a9 9 0 010 12.2"/>
+      <path id="cinema-mute" d="m16 9 6 6m0-6-6 6"/>
+    </svg>
+    <span hidden>开启声音</span>
+  </button>
+  <button type="button" id="cinema-skip" aria-keyshortcuts="Space Enter Escape"><span>空格</span>跳过<svg aria-hidden="true" width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2v12l9-6zM12 2h2v12h-2z"/></svg></button>
+</section>
+<section id="boot">
+  <div class="panel">
+    <div class="call"><i></i>生 化 废 墟</div>
+    <h1>雾港撤离</h1><div class="sub">FOG HARBOR<span></span></div>
+    <div class="meter"><div id="fill"></div></div>
+    <div class="status" role="status"><span id="progress">正在检查图形设备</span><b id="percent">0%</b></div>
+    <button hidden id="retry">重新载入</button>
+    <p id="hint">核打击前，集齐六件发电机零件，赶到六码头闸机。</p>
+  </div>
+</section>
+<noscript>请开启 JavaScript 运行游戏。</noscript>
+</body></html>

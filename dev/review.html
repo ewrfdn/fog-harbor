@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>雾港撤离 · 行动回放</title>
+<style>
+@font-face{font-family:Narrow;src:url("../godot/assets/fonts/BarlowCondensed-Bold.ttf")}
+@font-face{font-family:Han;src:url("../godot/assets/fonts/HarbourSC.otf")}
+:root{color-scheme:dark;--paper:#f4f2e6;--dim:#a0b1b7;--g:#ffc267;--teal:#74e4c9;--edge:#2e4146;--pad:clamp(14px,4vw,74px)}
+*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 15% 10%,#142731,#09131a 49%,#070f14);color:var(--paper);font:16px Han,"Microsoft YaHei",sans-serif}button,a{font:inherit;cursor:pointer;background:none;color:inherit;border:none;text-decoration:none}button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:3px}button:hover,a:hover{color:var(--g)}[hidden]{display:none!important}
+main,header,footer{max-width:1550px;margin:auto;padding-inline:var(--pad)}header,nav,.id,.strip,.label,footer{display:flex;gap:20px;align-items:center;justify-content:space-between}header{min-height:80px;border-bottom:1px solid var(--edge)}.id{gap:11px;justify-content:start;line-height:1.2}.id img{width:44px}.id b{font-size:21px;letter-spacing:1px}.caps{font:16px Narrow;letter-spacing:3.7px;color:var(--teal)}.id .caps{font-size:13px;color:var(--dim);margin-top:2px}.play{color:#081418;background:var(--g);padding:10px 21px}.play:hover{color:#0a1921;background:#ffd795}nav{font-size:15px}
+.strip{margin:29px 0 17px;flex-wrap:wrap;gap:14px}h1,h2,h3,p{margin:0}h1{font-size:clamp(27px,3.2vw,42px);line-height:1.1}.strip small{align-self:end;color:var(--dim);font-size:13px}.display{display:grid;gap:clamp(20px,2.75vw,46px);grid-template-columns:minmax(0,2.28fr) minmax(281px,1fr);align-items:start}.film{display:block;aspect-ratio:16/9;width:100%;background:#000;object-fit:contain;outline:1px solid #324850}.timeline{display:flex;flex-wrap:wrap;column-gap:12px;row-gap:4px;margin-top:13px}.timeline button{display:flex;align-items:center;gap:9px;padding:5px 8px;font-size:14px;border-bottom:2px solid transparent;color:var(--dim)}.timeline button.current{color:var(--paper);border-color:var(--g)}.timeline button span{font:19px Narrow;color:var(--g)}.timeline button:hover{color:var(--g)}
+aside{border-top:1px solid var(--edge)}.clip{display:flex;width:100%;align-items:center;gap:14px;border-bottom:1px solid var(--edge);padding:12px;text-align:left;position:relative}.clip img{width:clamp(80px,7vw,112px);aspect-ratio:16/9;object-fit:cover}.clip b{font-size:clamp(15px,1.2vw,20px);font-weight:400;display:block}.clip small{font:17px Narrow;color:var(--dim);letter-spacing:.7px}.clip.chosen{background:#24333a}.clip.chosen:after{content:"";position:absolute;inset:0 auto 0 0;background:var(--g);width:3px}.clip.chosen b,.clip.chosen small{color:var(--g)}#note{color:var(--dim);font-size:15px;line-height:1.7;margin-top:18px}.label{margin:36px 0 15px;flex-wrap:wrap}h2{font-size:25px}.choices{display:flex;gap:6px;flex-wrap:wrap}.choices button{padding:7px 13px;font-size:14px;color:var(--dim);border:1px solid var(--edge)}.choices button.chosen{background:var(--g);color:#101c23;border-color:var(--g)}
+#compare{outline:1px solid var(--edge);position:relative;overflow:hidden;aspect-ratio:2.43;background:#0d151c;--edgepos:46%}#compare img{width:100%;height:100%;object-fit:cover;display:block;user-select:none;pointer-events:none;position:absolute;inset:0}
+#compare .before{clip-path:inset(0 calc(100% - var(--edgepos)) 0 0)}#compare small{position:absolute;top:13px;padding:5px 12px;background:#0c171de0;letter-spacing:1px;left:13px;font-size:14px}#compare .right{left:auto;right:13px;color:var(--g)}.rail{background:#ffcb78;width:2px;position:absolute;top:0;bottom:0;left:var(--edgepos)}.rail:after{content:"‹  ›";text-align:center;width:48px;height:48px;line-height:43px;position:absolute;top:50%;background:#ffbf55;color:#18242b;font:bold 28px/46px sans-serif;border-radius:50%;transform:translate(-50%,-50%)}
+#split{position:absolute;width:100%;height:100%;inset:0;margin:0;cursor:ew-resize;opacity:0}#compare:focus-within{outline:2px solid var(--g)}.label i{font-size:13px;font-style:normal;color:var(--dim)}footer{margin-block:32px 0;border-top:1px solid var(--edge);padding-block:18px 30px;color:var(--dim);font-size:14px;flex-wrap:wrap}
+@media(max-width:900px){.display{grid-template-columns:1fr;gap:19px}#cliplist{display:grid;grid-template-columns:1fr 1fr;column-gap:8px}#note{margin-top:10px}.label{margin-top:25px;gap:10px}.clip img{width:84px}.clip:nth-child(5){grid-column:1/-1}.clip:nth-child(5) img{max-width:84px}}@media(max-width:560px){header{min-height:67px}.id{gap:0}.id img{display:none}.id b{font-size:17px}nav{font-size:13px;gap:11px}.play{padding:8px 12px}.strip{margin:20px 0 14px;gap:7px}.strip small{font-size:12px}.clip{padding:9px 5px;gap:7px}.clip img{width:33%;height:44px}.clip:nth-child(5) img{width:17%}.clip b,.timeline button{font-size:13px}.timeline{column-gap:4px}.clip small{font-size:15px}.choices button{padding:6px 9px;font-size:13px}#note{font-size:14px}.rail:after{width:32px;height:32px;font:22px/28px sans-serif}#compare small{top:4px;left:4px;padding:3px 7px;font-size:12px}#compare .right{right:4px}}
+.detail{display:flex;align-items:center;gap:7px;margin-top:12px;flex-wrap:wrap;line-height:1.28}.detail button{padding:9px 11px;font-size:14px;background:#15252c;color:var(--paper);border:1px solid var(--edge)}.detail button:hover{color:var(--g);border-color:var(--g)}.detail .focus{color:var(--teal);border-color:#3b6e64}.detail .focus[aria-pressed=true]{background:var(--teal);color:#07131b}.detail output{margin-left:auto;color:var(--dim);font:18px Narrow;font-variant-numeric:tabular-nums;letter-spacing:.4px}
+@media(max-width:560px){.detail{gap:5px}.detail button{font-size:13px;padding:8px 6px}.detail output{font-size:16px}@media(max-width:379px){.detail output{flex:100%;text-align:right}}}
+</style></head>
+<body>
+<header><div class="id"><img src="../godot/icon.svg" alt=""><div><b>雾港撤离</b><div class="caps">FOG HARBOR</div></div></div><nav><a href="./雾港导览.html">城区导览</a><a class="play" href="../雾港撤离-离线版.html">开始行动 ↗</a></nav></header>
+<main><section>
+<div class="strip"><h1>行动回放</h1><small>含结局画面与短暂强光，可用播放器逐段查看</small></div>
+<div class="display"><div><video class="film" id="v" controls preload="metadata" playsinline></video><div id="chapters" class="timeline" aria-label="镜头定位"></div>
+<div id="detail" class="detail" hidden role="group" aria-label="检查烟墙和楼体">
+ <button type="button" id="slow" class="focus" aria-pressed="false">烟墙慢放 ×0.5</button>
+ <button type="button" id="prev">上一帧</button><button type="button" id="next">下一帧</button>
+ <button type="button" id="normal" hidden>原速播放</button><output id="clock" aria-live="off"></output>
+</div></div><aside><div id="cliplist" aria-label="选择回放"></div><p id="note"></p><a id="side" href="烟墙与楼体同步.mp4" style="display:inline-block;padding:13px 0;color:var(--teal);font-size:15px" hidden>看烟墙修正前后对比 ↗</a></aside></div>
+</section>
+<section aria-labelledby="compareTitle">
+<div class="label"><div><h2 id="compareTitle">枪效对照</h2><i>拖动分界线，或用方向键比较同一机位</i></div><div id="weapons" class="choices"></div></div>
+<div id="compare"><img id="new" alt="新版实机"><img id="old" class="before" alt="旧版实机"><small>更新前</small><small class="right">更新后</small><div class="rail"></div><input type="range" id="split" value="46" min="0" max="100" aria-label="旧版画面覆盖比例"></div>
+</section></main>
+<footer><span>实机录制　·　Godot 4.7　/　Blender 5.3</span><a href="./雾港撤离-自动试玩全程.mp4">查看完整通关录像 ↗</a></footer>
+<script>
+const $=id=>document.getElementById(id)
+const clips=[
+['卷帘门与开场','00:33','story/01-卷帘门与开场.mp4','镜头从楼顶降到店前。卷帘门打开后，主角走出避难所，镜头升到游戏视角。',[[0,'楼顶'],[12.2,'招牌'],[15.4,'尸群'],[23.5,'开门'],[29.65,'交接']]],
+['直升机撤离','00:26','story/02-撤离与核爆.mp4','看向画面中央的临海街区。烟尘先从内陆推进，接触楼体后建筑陆续坍塌。直升机遭冲击下坠，恢复后掠过镜头。',[[0,'降落'],[6.1,'登机'],[14.65,'海面'],[17.02,'导弹'],[20.42,'冲击波'],[24.25,'飞越']]],
+['收集超时','00:10','story/03-收集超时.mp4','18 分钟内未集齐齿轮，导弹落向市中心。点“烟墙慢放”，观察画面下方两栋临海楼房，从烟尘逼近到屋顶陷落。',[[0,'警报'],[1.55,'落点'],[3.31,'烟墙推进'],[4.42,'临海街区']]],
+['一分钟实机','01:00','雾港撤离-一分钟试玩.mp4','从避难所到停机坪，节选自一次连续自动试玩。时间按镜头剪辑，保留游戏原速。',[[0,'行动开始'],[10.03,'油桶'],[19.46,'守卫'],[25.56,'追击'],[35.06,'坚守'],[48,'撤离']]]]
+/*CAMPAIGN*/
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.floor(s%60)).padStart(2,'0')
+const movie=$('v')
+let sequence=0,start=0,stop=0,looping=false,frameStamp=0
+function timing(){
+ const s=movie.currentTime
+ $('clock').value=(s||0).toFixed(3)+' s'
+ if(looping&&!movie.seeking&&!movie.paused){
+   if(s>=stop)movie.currentTime=start
+   else if(s<start-.2)slow(false)
+ }
+}
+function inspect(on){
+ movie.controls=!on
+ $('normal').hidden=!on
+ movie.style.cursor=on?'pointer':''
+}
+function slow(enabled){
+ inspect(enabled)
+ looping=!!enabled
+ $('slow').setAttribute('aria-pressed',String(looping))
+ $('slow').textContent=looping?'退出慢放 ×1':'烟墙慢放 ×0.5'
+ movie.playbackRate=looping ? .5 : 1
+ if(looping){
+    movie.currentTime=start
+    movie.play().catch(()=>{})
+ }
+}
+function step(sign){
+ if(!Number.isFinite(movie.duration))return
+ movie.pause()
+ slow(false)
+ inspect(true)
+ // Seek a little inside the frame to avoid 59.999… rounding at a PTS boundary.
+ const frame=Math.max(0,Math.floor(movie.currentTime*60+.0001)+sign)
+ movie.currentTime=Math.min(movie.duration-.008,(frame+.18)/60)
+ timing()
+}
+$('normal').onclick=()=>{slow(false);movie.play().catch(()=>{})}
+movie.addEventListener('click',()=>{if(!movie.controls)$('normal').click()})
+$('prev').onclick=()=>step(-1)
+$('next').onclick=()=>step(1)
+$('slow').onclick=()=>slow(!looping)
+movie.addEventListener('seeking',()=>{
+ if(looping&&(movie.currentTime<start-.1||movie.currentTime>stop+.1))slow(false)
+})
+movie.addEventListener('play',()=>{
+ cancelAnimationFrame(frameStamp)
+ function watch(){
+  if(!movie.paused){timing();frameStamp=requestAnimationFrame(watch)}
+ }
+ watch()
+})
+movie.addEventListener('seeked',timing)
+movie.addEventListener('pause',timing)
+function choose(i,renew=false){
+ sequence=i
+ slow(false)
+ $('detail').hidden=i!==1&&i!==2
+ $('side').hidden=$('detail').hidden
+ start=i===1?19.84:3.15
+ stop=start+2.99
+ $('clock').value='0.000 s'
+ const [title,minutes,url,note,chapters]=clips[i]
+ movie.pause();movie.poster='archive/reel'+i+'.jpg';movie.src=url;movie.load()
+ movie.setAttribute('aria-label',title)
+ $('note').textContent=note
+ document.querySelectorAll('.clip').forEach((el,k)=>{el.classList.toggle('chosen',k===i);el.setAttribute('aria-pressed',String(k===i))})
+ $('chapters').replaceChildren(...chapters.map(([at,name])=>{
+ const b=document.createElement('button');b.dataset.at=at;b.innerHTML='<span>'+fmt(at)+'</span>'+name
+ b.onclick=()=>{slow(false);movie.currentTime=at;movie.play().catch(()=>{})}
+ return b
+ }))
+ movie.ontimeupdate=()=>Array.from($('chapters').children).forEach((b,k)=>b.classList.toggle('current',movie.currentTime>=chapters[k][0]&&(!chapters[k+1]||movie.currentTime<chapters[k+1][0])))
+ if(renew)movie.play().catch(()=>{})
+}
+clips.forEach(([name,t],i)=>{const b=document.createElement('button');b.className='clip';b.innerHTML='<img src="archive/reel'+i+'.jpg" alt=""><span><b>'+name+'</b><small>'+t+'</small></span>';b.onclick=()=>choose(i,true);$('cliplist').append(b)})
+function weapon(i){
+ $('old').src='archive/old'+i+'.jpg';$('new').src='archive/new'+i+'.jpg'
+ Array.from($('weapons').children).forEach((b,k)=>{b.classList.toggle('chosen',i===k);b.setAttribute('aria-pressed',String(i===k))})
+}
+;['突击步枪','霰弹枪','转管机枪','余烟'].forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>weapon(i);$('weapons').append(b)})
+$('split').oninput=e=>$('compare').style.setProperty('--edgepos',e.target.value+'%')
+const deep=location.hash
+const chapter=({'#guardian':2,'#third':3,'#pursuit':4,'#hold':6,'#score':10})[deep]
+choose(chapter&&clips[4]?4:deep==='#timeout'||deep==='#smoke'?2:deep==='#rescue'?1:0);weapon(0)
+if(chapter&&clips[4]){
+ movie.addEventListener('loadedmetadata',()=>{if(sequence===4)movie.currentTime=clips[4][4][chapter][0]},{once:true})
+}
+if(deep==='#smoke'){
+ movie.addEventListener('loadedmetadata',()=>{if(sequence===2){inspect(true);movie.currentTime=3.46}},{once:true})
+}
+</script>
+</body></html>

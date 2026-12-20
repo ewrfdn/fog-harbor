@@ -1,0 +1,51 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/main_3d.gd" id="main"]
+[ext_resource type="PackedScene" path="res://scenes/Harbour.tscn" id="town"]
+[ext_resource type="Script" path="res://scripts/player_3d.gd" id="player"]
+[ext_resource type="Script" path="res://scripts/vfx_3d.gd" id="fx"]
+[ext_resource type="Script" path="res://scripts/field_ui.gd" id="ui"]
+
+[node name="Main" type="Node3D"]
+physics_interpolation_mode = 2
+script = ExtResource("main")
+
+[node name="RuinsMap3D" parent="." instance=ExtResource("town")]
+
+[node name="Player3D" type="CharacterBody3D" parent="."]
+physics_interpolation_mode = 1
+script = ExtResource("player")
+
+[node name="Camera3D" type="Camera3D" parent="."]
+position = Vector3(6.25, 17.5, 15.4)
+rotation_degrees = Vector3(-45.4, 22.08, 0)
+current = true
+fov = 42.5
+near = 0.12
+far = 82.0
+
+[node name="Zombies" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="XpOrbs" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="Bullets" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="Pickups" type="Node3D" parent="."]
+physics_interpolation_mode = 1
+
+[node name="Vfx3D" type="Node3D" parent="."]
+script = ExtResource("fx")
+
+[node name="GameUI" type="Control" parent="."]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+script = ExtResource("ui")
+

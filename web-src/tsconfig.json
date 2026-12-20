@@ -1,0 +1,1 @@
+{"compilerOptions":{"module":"ESNext","target":"es2022","moduleResolution":"bundler","lib":["DOM","DOM.Iterable","ES2022"],"types":["@webgpu/types"],"strict":true,"allowImportingTsExtensions":true,"noEmit":true,"skipLibCheck":true},"include":["src/*.ts"]}
